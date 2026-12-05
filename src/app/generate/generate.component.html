@@ -27,8 +27,8 @@
   </div>
 </div>
 
-<div *ngIf="resetDialogOpen" class="modal-backdrop">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title" (keydown.escape)="closeResetDialog()">
+<div *ngIf="resetDialogOpen" class="modal-backdrop" (click)="closeResetDialog()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title" (click)="$event.stopPropagation()" (keydown.escape)="closeResetDialog()">
     <h2 id="reset-dialog-title">Are you sure?</h2>
     <p>This will clear all participants and generated links.</p>
     <div class="modal-actions">
