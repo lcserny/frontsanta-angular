@@ -1,4 +1,4 @@
-import {AfterViewChecked, Component, ElementRef, QueryList, ViewChildren} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, Component, ElementRef, QueryList, ViewChildren} from '@angular/core';
 import {NamesWrapper, Participant} from '../models/matches.model';
 import {NgForOf, NgIf} from '@angular/common';
 import {MatchesService} from '../matches.service';
@@ -15,7 +15,7 @@ import {FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} fro
   templateUrl: './generate.component.html',
   styleUrls: ['./generate.component.scss']
 })
-export class GenerateComponent implements AfterViewChecked {
+export class GenerateComponent implements AfterViewInit, AfterViewChecked {
 
   @ViewChildren('nameInput') nameInputs!: QueryList<ElementRef<HTMLInputElement>>;
 
@@ -33,6 +33,11 @@ export class GenerateComponent implements AfterViewChecked {
 
   get participants(): FormArray {
     return this.form.get('participants') as FormArray;
+  }
+
+  ngAfterViewInit(): void {
+    // Focus the first name field on page load so keyboard navigation (Tab/Enter) works right away
+    this.nameInputs.first?.nativeElement.focus();
   }
 
   ngAfterViewChecked(): void {

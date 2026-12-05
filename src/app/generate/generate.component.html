@@ -1,23 +1,25 @@
 <div id="outer-container">
-  <form [formGroup]="form">
-    <div formArrayName="participants" class="container-flex">
+  <form [formGroup]="form" (ngSubmit)="generateLinks()" class="generate-form">
+    <div formArrayName="participants" class="participants-list">
       <div *ngFor="let participant of participants.controls; let i = index" [formGroupName]="i" class="item">
-        <input #nameInput formControlName="name" placeholder="Name" class="name-input"/>
-        <input formControlName="exclusions" placeholder="Exclusions (Ion, Mihai...)" class="exclusion-input"/>
+        <input #nameInput formControlName="name" placeholder="Name" class="name-input" [attr.aria-label]="'Participant ' + (i + 1) + ' name'"/>
+        <input formControlName="exclusions" placeholder="Exclusions (Ion, Mihai...)" class="exclusion-input" [attr.aria-label]="'Participant ' + (i + 1) + ' exclusions'"/>
       </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="addParticipant()" class="action-button">+ Add participant</button>
+      <button type="submit" class="action-button">Generate</button>
     </div>
   </form>
 
-  <button type="button" (click)="addParticipant()" class="add-participant">+ Add participant</button>
-  <button type="button" (click)="generateLinks()" class="parse-button">Generate</button>
-
-  <ul *ngIf="links">
+  <ul *ngIf="links.length" class="generated-links">
     <li *ngFor="let link of links">
-      <a [href]="link" target="_blank" rel="noopener" style="color: white">{{ link }}</a>
+      <a [href]="link" target="_blank" rel="noopener">{{ link }}</a>
     </li>
   </ul>
 
-  <div *ngIf="error">
+  <div *ngIf="error" class="error-message">
     <span>{{ error }}</span>
   </div>
 </div>

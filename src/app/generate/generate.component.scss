@@ -3,21 +3,148 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+  width: 100%;
+  max-width: 44rem;
+  max-height: 100vh;
+  max-height: 100dvh;
   padding: 1rem;
+  box-sizing: border-box;
 }
 
-.container-flex {
+.generate-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.participants-list {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.5) rgba(255, 255, 255, 0.08);
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+  }
 }
 
 .item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  flex-shrink: 0;
   border: 0.1rem solid white;
-  padding: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.name-input,
+.exclusion-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px; // comfortable touch target on mobile
+  padding: 0.5rem 0.75rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-family: inherit;
+  font-style: italic;
+  font-size: 1rem; // 16px avoids auto-zoom on iOS when the field is focused
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  &:hover {
+    border-color: white;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+// Same look as the find-match reveal button, but smaller
+.action-button {
+  border: 0.15rem solid white;
+  border-radius: 0.5rem;
+  background-color: #b30000;
+  color: white;
+  font-family: inherit;
+  font-style: italic;
+  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  min-height: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #d90000;
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}
+
+.generated-links {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  width: 100%;
+  max-height: 35vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+
+  a {
+    color: white;
+    word-break: break-all;
+  }
+}
+
+.error-message {
+  margin-top: 1rem;
+  text-align: center;
+  color: #ffc4c4;
 }
 
 @media (min-width: 768px) {
@@ -35,15 +162,4 @@
     min-height: 100vh;
     justify-content: center;
   }
-}
-
-.add-participant {
-  margin-top: 10px;
-}
-
-.parse-button {
-  display: block;
-  width: 200px;
-  height: 40px;
-  margin-top: 15px;
 }
