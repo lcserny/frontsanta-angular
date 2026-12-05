@@ -29,4 +29,8 @@ export class MatchesService {
       map(wrapper => wrapper.target)
     );
   }
+
+  resetParticipants(): Observable<void> {
+    return this.httpClient.delete<void>(matchesUrl);
+  }
 }

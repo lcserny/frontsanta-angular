@@ -9,7 +9,10 @@
 
     <div class="actions">
       <button type="button" (click)="addParticipant()" class="action-button">+ Add participant</button>
-      <button type="submit" class="action-button">Generate</button>
+      <div class="action-row">
+        <button type="submit" class="action-button">Generate</button>
+        <button #resetGameButton type="button" (click)="openResetDialog()" class="action-button">Reset Game</button>
+      </div>
     </div>
   </form>
 
@@ -21,5 +24,16 @@
 
   <div *ngIf="error" class="error-message">
     <span>{{ error }}</span>
+  </div>
+</div>
+
+<div *ngIf="resetDialogOpen" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title" (keydown.escape)="closeResetDialog()">
+    <h2 id="reset-dialog-title">Are you sure?</h2>
+    <p>This will clear all participants and generated links.</p>
+    <div class="modal-actions">
+      <button #resetCancelButton type="button" class="action-button" (click)="closeResetDialog()">No</button>
+      <button type="button" class="action-button" [disabled]="resetLoading" (click)="confirmReset()">{{ resetLoading ? 'Resetting...' : 'Yes' }}</button>
+    </div>
   </div>
 </div>

@@ -1,4 +1,4 @@
-import {AfterViewChecked, AfterViewInit, Component, ElementRef, QueryList, ViewChildren} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, Component, ElementRef, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import {NamesWrapper, Participant} from '../models/matches.model';
 import {NgForOf, NgIf} from '@angular/common';
 import {MatchesService} from '../matches.service';
@@ -19,11 +19,18 @@ export class GenerateComponent implements AfterViewInit, AfterViewChecked {
 
   @ViewChildren('nameInput') nameInputs!: QueryList<ElementRef<HTMLInputElement>>;
 
+  @ViewChild('resetGameButton') resetGameButton!: ElementRef<HTMLButtonElement>;
+  @ViewChild('resetCancelButton') resetCancelButton?: ElementRef<HTMLButtonElement>;
+
   error: string = "";
   links: string[] = [];
   form: FormGroup;
 
+  resetDialogOpen = false;
+  resetLoading = false;
+
   private pendingFocusIndex: number | null = null;
+  private pendingResetCancelFocus = false;
 
   constructor(private matchesService: MatchesService, private fb: FormBuilder) {
     this.form = this.fb.group({
@@ -44,6 +51,10 @@ export class GenerateComponent implements AfterViewInit, AfterViewChecked {
     if (this.pendingFocusIndex !== null && this.nameInputs.length > this.pendingFocusIndex) {
       this.nameInputs.get(this.pendingFocusIndex)?.nativeElement.focus();
       this.pendingFocusIndex = null;
+    }
+    if (this.pendingResetCancelFocus && this.resetCancelButton) {
+      this.pendingResetCancelFocus = false;
+      this.resetCancelButton.nativeElement.focus();
     }
   }
 
@@ -87,5 +98,38 @@ export class GenerateComponent implements AfterViewInit, AfterViewChecked {
 
   isNonEmptyString(value: unknown): value is string {
     return typeof value === "string" && value.trim().length > 0;
+  }
+
+  openResetDialog() {
+    this.resetDialogOpen = true;
+    this.pendingResetCancelFocus = true;
+  }
+
+  closeResetDialog() {
+    this.resetDialogOpen = false;
+    this.resetGameButton?.nativeElement.focus();
+  }
+
+  confirmReset() {
+    if (this.resetLoading) {
+      return;
+    }
+
+    this.resetLoading = true;
+    this.matchesService.resetParticipants().subscribe({
+      next: () => {
+        this.resetLoading = false;
+        this.resetDialogOpen = false;
+        this.participants.clear();
+        this.participants.push(this.createParticipant());
+        this.links = [];
+        this.error = "";
+        this.resetGameButton?.nativeElement.focus();
+      },
+      error: err => {
+        this.resetLoading = false;
+        this.error = err.message || JSON.stringify(err);
+      }
+    });
   }
 }

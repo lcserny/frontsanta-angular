@@ -93,12 +93,21 @@
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
   flex-shrink: 0;
   width: 100%;
   margin-top: 1rem;
+}
+
+// Generate + Reset Game on the same row; DOM order keeps tab navigation
+// going Add participant -> Generate -> Reset Game
+.action-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 // Same look as the find-match reveal button, but smaller
@@ -145,6 +154,40 @@
   margin-top: 1rem;
   text-align: center;
   color: #ffc4c4;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.modal {
+  width: calc(100% - 2rem);
+  max-width: 24rem;
+  border: 0.15rem solid white;
+  border-radius: 0.5rem;
+  background-color: #3f0000;
+  padding: 1.5rem;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 @media (min-width: 768px) {
