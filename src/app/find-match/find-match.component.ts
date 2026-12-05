@@ -57,7 +57,7 @@ export class FindMatchComponent implements OnInit, OnDestroy {
         this.loading = false;
       },
       error: err => {
-        if (err?.status === 400) {
+        if (err?.status === 410) {
           this.consumed = true;
           this.error = "Link was already accessed, it cannot be viewed again!";
         } else {
